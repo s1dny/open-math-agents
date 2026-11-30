@@ -1,4 +1,7 @@
 """Arb certificates at all prior even orders. Arguments are first and last k (even)."""
+if not __debug__:
+    raise RuntimeError("Verification requires Python assertions. Run without optimization.")
+
 import sys
 from flint import arb as R, acb as C, ctx
 from scipy.optimize import brentq

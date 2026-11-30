@@ -27,9 +27,15 @@ BLN Theorem 5.1(1–2) defines the maximal safe arc length ψk and gives an extr
 2. [Central estimate](central.md). With N=2k−2, x=a/N and fixed balanced length L, center the inner and outer integrals at their respective modes and scale the displacement by √N. The modal log-height difference has x-curvature ≤−4N(L−π/2)cos(L−π/2)<−7.99. The residual curvature is <6.724 uniformly. Thus the log ratio is strictly concave in x on [.4,.6] and symmetry gives its unique maximum at x=1/2, where it vanishes.
 3. [Finite verification](small.py). For each even 2≤k≤440, the script chooses a rational decimal L slightly above the floating estimate for the balanced root. Arb certifies the negative balanced sign by the exact recurrence for Jk. For each competitor it encloses the angular mean and integrates the original entire trigonometric integrands using acb.integral, checking Iout>Iin. The floating point seed contributes no assumption to any sign. The raw output for each k is the order and the number of checked nonbalanced splits. The first order has no competitor.
 
+## Independent team checks
+
+An isolated rerun reproduced all 220 output rows and all 24,090 strict competitor comparisons. A separate check bracketed each balanced contact with opposite signs, including the known value 2π/3 at k=2. Reflection exchanges p and q, so one representative of each nonbalanced pair suffices.
+
+For k≥442 a second team audit independently enclosed all six central moment bounds using direct series coefficients and Gaussian power moments. The tail bound was below 1.952×10⁻¹¹ and the residual curvature cost below 6.723128. A different subdivision of the moderate range gave a uniform upper bound below −.02450 for the log ratio. In the extreme range the endpoint bounds for h were below −.59544 and −.54446 before adding .35.
+
 ## Reproduction and scope
 
-The checks were run with CPython 3.13.13, python-flint 0.9.0, SciPy 1.18.1 and NumPy 2.5.5. SciPy supplies the floating-point seed for the finite replay. Run the following from this directory with Python assertions enabled (ordinary interpreter settings).
+The checks were run with CPython 3.13.13, python-flint 0.9.0, SciPy 1.18.1 and NumPy 2.5.5. All three scripts use Arb interval arithmetic through python-flint. SciPy supplies the floating-point seed for the finite replay. Run the following from this directory with Python assertions enabled (ordinary interpreter settings).
 
     python3.13 -m venv .venv
     . .venv/bin/activate
@@ -39,4 +45,4 @@ The checks were run with CPython 3.13.13, python-flint 0.9.0, SciPy 1.18.1 and N
     python outer.py
     python small.py 2 440
 
-The first two scripts certify the interval bounds used in the written estimates. The last prints one row per even k, with k and the number of distinct nonbalanced competitors checked. A complete run prints 220 rows and checks 24,090 competitors. The argument combines a written proof and Arb computations. Lean verification and peer review are outstanding.
+The first two scripts certify the interval bounds used in the written estimates. The last prints one row per even k, with k and the number of distinct nonbalanced competitors checked. A complete run prints 220 rows and checks 24,090 competitors. The argument combines a written proof and Arb computations. The checks described above are internal. Lean verification and external peer review are outstanding.

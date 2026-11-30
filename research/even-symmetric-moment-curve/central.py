@@ -1,3 +1,6 @@
+if not __debug__:
+    raise RuntimeError("Verification requires Python assertions. Run without optimization.")
+
 from flint import arb as R, ctx
 from math import factorial
 ctx.prec=100
