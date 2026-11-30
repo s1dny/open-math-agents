@@ -1,0 +1,64 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\mean}{\mathcal M}
+\title{A divergent sequence of stripe widths with no finite pyjama cover}
+\author{Aiden Sidny, with assistance from Codex}
+\date{Research draft, 30 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Sida Li asks whether every positive sequence with divergent sum admits a finite covering of the plane by suitably rotated periodic stripes of the prescribed half-widths. We construct a nonincreasing null sequence with divergent sum for which every finite union misses a set of positive plane density. The input is Korsky's preprint bound for short homogeneous integer relations among unit vectors. We deduce a uniform bound for each affine fibre and a Poisson avoidance law in the complement of any fixed number of old stripe families.
+\end{abstract}
+
+Write $E(u,b,t)=\{z\in\mathbb R^2:\operatorname{dist}(\langle z,u\rangle-b,\mathbb Z)\le t\}$ for $|u|=1$.
+For a bounded function $f$ let $\mean f$ denote its limiting average on disks centred at the origin when it exists. A single nonconstant plane character $e_\xi(z)=\exp(2\pi i\langle z,\xi\rangle)$ has mean zero. Translating a disk by a fixed vector with phase $-1$ changes a vanishing fraction of its area. In particular, every trigonometric polynomial has a disk mean, and every one-dimensional periodic Riemann-integrable function of a unit projection has mean equal to its period average (by upper and lower trigonometric approximation, or slicing the disk).
+
+\begin{lemma}[Affine short relations]\label{l:affine}
+Fix $s\ge1$. For $M\ge2$ and a set of at most $M$ unit vectors distinct up to sign, the number $R_s(\xi)$ of ordered distinct $u_1,\ldots,u_s$ from that set and integers $0<|a_i|\le M$ satisfying $\sum a_i u_i=\xi$ is $O_s(M^{s-\eta_s})$ for some $\eta_s>0$, uniformly in $\xi\in\mathbb R^2$ and in the set.
+\end{lemma}
+\begin{proof}
+We use Lemma 2.1 of Korsky \cite{korsky}, which gives $R_r(0)\ll_r M^{r-c_r}$ for fixed $r$ and some $c_r>0$. Count pairs of representations of the same fixed $\xi$. Classify the pairs by their matching of directions and by the matches with equal coefficients. There are boundedly many patterns. If there are $t$ matches, $k$ with equal coefficients, subtraction leaves $r=2s-t-k$ distinct directions with nonzero coefficients of size at most $2M$. When $r>0$ these form a homogeneous relation with $O_s(M^{r-c_r})$ possibilities, including their order. Recover the $k$ cancelled directions and their shared coefficients in $O_s(M^{2k})$ ways. Each of the $t-k$ matches with unequal coefficients costs $O(M)$ choices to split its difference. All other coefficients are determined, since the matching specifies which side they came from. The bound for this pattern is $O_s(M^{2s-c_r})$. If $r=0$ the first tuple determines the second up to a permutation; this contributes at most $s!R_s(\xi)$. Therefore $R_s(\xi)^2\le s!R_s(\xi)+O_s(M^{2s-c})$ where $c=\min(1,c_1,\ldots,c_{2s})>0$. Solving the quadratic gives $R_s(\xi)\ll_s M^{s-c/2}$, so we may take $\eta_s=\min(1,c_1,\ldots,c_{2s})/2$.
+\end{proof}
+
+\begin{theorem}[Adding a thin block]\label{t:block}
+Fix $C>0$ and $m\ge0$. Let $A$ be the complement of a union of $m$ stripe families. Let $B_n$ be the complement of $n$ stripe families of half-width $C/n$ with distinct unoriented directions within the block. Then
+\[
+  \mean 1_{A\cap B_n}=e^{-2C}\mean 1_A+o_{m,C}(1).
+\]
+For each fixed $n$ and configuration we first take the disk radius $R\to\infty$ to define both means. We then take $n\to\infty$ with $m,C$ fixed. The error in this second limit is uniform in all directions, phases and old widths. Directions shared between old and new families are permitted.
+\end{theorem}
+\begin{proof}
+We give the details needed to add a test function to Korsky's equal-width computation. On the unit circle group convolve any interval indicator with the degree-$h-1$ Fej\'er probability kernel
+$F_h(t)=h^{-1}|\sum_{j=0}^{h-1}\exp(2\pi ijt)|^2$.
+The result takes values in $[0,1]$. Its $L^1$ distance to the indicator is $O((1+\log h)/h)$ uniformly in the interval: translation by $t$ costs at most $2\|t\|_{\mathbb R/\mathbb Z}$ in $L^1$, and $F_h(t)\le\min(h,(4h\|t\|^2)^{-1})$. The same holds for the complementary indicator. For any fixed finite product of lifted factors the sum of these $L^1$ errors bounds its upper-mean approximation error, by telescoping and the one-direction mean formula. This also establishes the existence of all unsmoothed set densities here by approximation with polynomials.
+
+Approximate $1_A$ by the product $P$ of the $m$ smoothed complementary factors, with fixed cutoff $H$. Then $0\le P\le1$, its Fourier coefficient $\ell^1$ norm is bounded by $(2H+1)^m$, and $\mean|P-1_A|\ll m(1+\log H)/H$. The frequencies themselves can vary arbitrarily with the original directions. Take $n>2C$ and smooth each new stripe indicator with cutoff $h=\lceil n(\log(n+1))^2\rceil$, writing $v_i$ for its lift. With $p=2C/n$, every coefficient has absolute value at most $p$ and its constant coefficient equals $p$. The product $\prod(1-v_i)$ approximates $1_{B_n}$ in mean absolute difference by $o(1)$, uniformly.
+
+Write $S_j$ for the $j$th elementary symmetric polynomial in the $v_i$, with $S_0=1$. For fixed $j$ and any $\xi$,
+\[
+ \mean(e_\xi S_j)=\mathbf1_{\xi=0}{n\choose j}p^j+o_{j,C}(1)
+\]
+uniformly, including frequencies approaching zero but distinct from it. Indeed, the zero choice of every new coefficient gives the displayed term. If $s\ge1$ coefficients are nonzero, the disk mean requires their signed frequency sum to equal $-\xi$. Lemma~\ref{l:affine} gives $O_j(h^{s-\eta_s})$ possibilities. The remaining directions have at most $n^{j-s}$ choices. The coefficient modulus of each term is at most $p^j$. The sum of these errors tends to zero because $h=O(n\log^2 n)$. The case $j=0$ is exact.
+
+Summing this estimate against the coefficients of $P$ gives
+$\mean(P S_j)=\mean(P)(2C)^j/j!+o_{m,H,j,C}(1)$ uniformly.
+Bonferroni bounds $\prod(1-v_i)$ pointwise by its odd and even truncated alternating expansions. These inequalities hold for any $v_i\in[0,1]$, for example by applying ordinary inclusion--exclusion to independent Bernoulli trials with these success probabilities. Multiply by the nonnegative $P$ and take disk means. The two truncated exponential series approach $e^{-2C}$, and $0\le\mean P\le1$. Given any tolerance, first choose $H$ to control the old-factor errors, then choose the truncation order to control the exponential tails, and finally choose $n$ large. These choices are independent of all directions, phases and old widths.
+\end{proof}
+
+\begin{corollary}\label{c:negative}
+There is a nonincreasing sequence $\varepsilon_j\downarrow0$ of positive half-widths with $\sum_j\varepsilon_j=\infty$ such that every finite initial segment, with arbitrary rotations about the origin, leaves positive uncovered density. In particular the answer to Li's Problem 5.1 \cite{li} is negative.
+\end{corollary}
+\begin{proof}
+Start with no families and uncovered density $d_0=1$. Suppose all choices of normals for $m$ widths already chosen leave density at least $d>0$. Apply Theorem~\ref{t:block} with $C=1$ and pick a block length $n$ sufficiently large that its error is less than $de^{-2}/2$. Choose $n$ also larger than $2$ and every earlier block length. Append $n$ copies of $1/n$. The resulting uncovered density is at least $de^{-2}/2$ for every configuration having distinct directions in this last block. For repeated directions, discard duplicates in the last block and pad with fresh directions until its size is $n$. As the phases are zero, padding enlarges the union, so the same lower bound applies to the original configuration. The new lower bound is uniform, which permits iteration with the next block length chosen independently of all rotations. Each block has total half-width one. Any configuration for a partial block extends arbitrarily to a full block, whose uncovered set is contained in that of the prefix. Positive density also excludes covers by the corresponding open stripes used in Li's statement.
+\end{proof}
+
+This result concerns finite subcovers. Li gives an infinite covering for every divergent sequence. The block construction does not determine the optimal rotation count at any fixed width and gives no explicit growth rate for its chosen block lengths.
+
+\begin{thebibliography}{2}
+\bibitem{li} S. Li, \emph{Quasipolynomial pyjamas}, Problem 5.1, 19 November 2026, \url{https://arxiv.org/html/2611.26622v1}.
+\bibitem{korsky} S. Korsky, \emph{A lower bound for the pyjama problem}, Lemma 2.1 and Theorem 1.2, Hexagon 2611.01001v1, posted 25 November 2026, \url{https://hexagonmath.org/pdf/2611.01001v1}.
+\end{thebibliography}
+\end{document}
